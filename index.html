@@ -9,17 +9,17 @@
     --purple:#4000FF;
     --purple-hover:#3200CC;
     --card-bg:#E8E4E4;
-    --dropzone-bg:#FAFDFF;
+    --dropzone-bg:#FFFDFF;
     --dropzone-border:#E4EDF4;
     --dropzone-border-active:#4000FF;
-    --dropzone-border-error:#E11D48;
+    --error-border:#E11D48;
     --line:#CFD6DD;
     --input-border:#F0F2F5;
-    --gray-icon:#808792;
-    --gray-text:#6E727A;
-    --gray-text-2:#6B7987;
-    --gray-text-3:#616972;
-    --gray-placeholder:#808792;
+    --sub-text:#54585E;
+    --or-text:#6E727A;
+    --placeholder:#808792;
+    --btn-text:#6B7987;
+    --help-text:#616972;
     --cancel-border:#EAECEF;
     --error:#E11D48;
     --error-bg:#FDECEE;
@@ -47,59 +47,74 @@
     padding:24px;
   }
 
-  /* ===== Modal card ===== */
+  /* ===== Modal card — matches Figma "Light-Default" frame ===== */
+  /* auto-layout: VERTICAL, gap 48, padding 16, radius 12 */
   .card{
     position:relative;
     width:100%;
     max-width:405px;
     background:var(--card-bg);
     border-radius:12px;
-    padding:20px 16px 16px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:48px;
+  }
+
+  /* ===== Content block — Figma "Frame 13", VERTICAL gap 16 ===== */
+  .content{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    width:100%;
+  }
+
+  /* ===== Header row — Figma "Frame 4" ===== */
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
   }
 
   .card-title{
-    font-size:16px;
+    font-size:18px;
     font-weight:700;
-    color:#000000;
-    line-height:20px;
-    padding-right:28px;
+    color:#B00000;
+    line-height:19px;
   }
 
   .close-btn{
-    position:absolute;
-    right:16px;
-    top:17px;
-    width:20px;
-    height:20px;
-    border-radius:50%;
-    background:rgba(128,135,146,0.1);
+    width:25px;
+    height:24px;
     display:flex;
     align-items:center;
     justify-content:center;
     cursor:pointer;
-    flex-shrink:0;
     border:none;
+    background:transparent;
+    border-radius:6px;
     padding:0;
+    flex-shrink:0;
   }
-  .close-btn:hover{ background:rgba(128,135,146,0.2); }
-  .close-btn svg{ width:11px; height:11px; }
+  .close-btn:hover{ background:rgba(128,135,146,0.12); }
+  .close-btn svg{ width:24px; height:24px; }
 
-  /* ===== Dropzone ===== */
+  /* ===== Dropzone — Figma "Frame 1" ===== */
+  /* auto-layout: VERTICAL, align-center, padding 16/24, gap 12, radius 6 */
   .dropzone{
-    margin-top:20px;
-    width:100%;
-    min-height:110px;
-    background:var(--dropzone-bg);
-    border:1px dashed var(--dropzone-border);
-    border-radius:5.5px;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:8px;
-    text-align:center;
-    padding:16px;
+    gap:12px;
+    width:100%;
+    padding:16px 24px;
+    background:var(--dropzone-bg);
+    border:1px dashed var(--dropzone-border);
+    border-radius:6px;
     cursor:pointer;
+    text-align:center;
     transition:border-color .15s ease, background-color .15s ease;
   }
   .dropzone.is-dragover{
@@ -107,7 +122,7 @@
     background:#F1EEFF;
   }
   .dropzone.has-error{
-    border-color:var(--dropzone-border-error);
+    border-color:var(--error-border);
     background:var(--error-bg);
   }
   .dropzone.has-file{
@@ -115,17 +130,31 @@
     border-color:var(--dropzone-border-active);
   }
 
+  .dropzone .icon-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+  }
   .dropzone .upload-icon{
-    width:21px;
-    height:21px;
-    color:var(--gray-icon);
+    width:24px;
+    height:24px;
+    color:var(--placeholder);
     flex-shrink:0;
   }
 
+  .dropzone .text-stack{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    width:100%;
+  }
+
   .dropzone .main-text{
-    font-size:13px;
-    font-weight:600;
+    font-size:14px;
+    font-weight:500;
     color:#000000;
+    text-align:center;
   }
   .dropzone .main-text a{
     color:var(--purple);
@@ -134,8 +163,10 @@
   }
 
   .dropzone .sub-text{
-    font-size:11px;
-    color:var(--gray-text-3);
+    font-size:12px;
+    font-weight:400;
+    color:var(--sub-text);
+    text-align:center;
   }
 
   .dropzone .file-chip{
@@ -146,8 +177,8 @@
     border:1px solid var(--dropzone-border-active);
     border-radius:6px;
     padding:8px 12px;
-    font-size:12px;
-    color:#000;
+    font-size:13px;
+    color:#000FFF;
     max-width:100%;
   }
   .dropzone .file-chip span.file-name{
@@ -160,8 +191,8 @@
     border:none;
     background:none;
     cursor:pointer;
-    color:var(--gray-icon);
-    font-size:14px;
+    color:var(--placeholder);
+    font-size:15px;
     line-height:1;
     padding:0;
     display:flex;
@@ -173,22 +204,21 @@
     display:none;
     align-items:center;
     gap:6px;
-    font-size:11px;
+    font-size:13px;
     color:var(--error);
     margin-top:8px;
     text-align:left;
     width:100%;
   }
   .field-error.is-visible{ display:flex; }
-  .field-error svg{ flex-shrink:0; width:12px; height:12px; }
+  .field-error svg{ flex-shrink:0; width:13px; height:13px; }
 
-  /* ===== OR divider ===== */
+  /* ===== Divider — Figma "Frame 6" ===== */
   .divider{
-    margin-top:20px;
-    width:100%;
     display:flex;
     align-items:center;
-    justify-content:center;
+    gap:5px;
+    width:100%;
   }
   .divider .line{
     flex:1;
@@ -196,36 +226,38 @@
     background:var(--line);
   }
   .divider .or-text{
-    padding:0 10px;
-    font-size:10px;
-    letter-spacing:0.02em;
-    color:var(--gray-text);
+    font-size:12px;
+    color:var(--or-text);
     white-space:nowrap;
   }
 
-  /* ===== Import from URL ===== */
+  /* ===== URL section — Figma "Frame 8" ===== */
+  .url-section{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    width:100%;
+  }
+
   .url-label{
-    margin-top:14px;
-    font-size:13px;
-    font-weight:600;
+    font-size:14px;
+    font-weight:500;
     color:#000000;
   }
 
+  /* Figma "Frame 7": padding 8, gap 12, radius 6 */
   .url-box{
-    margin-top:10px;
     width:100%;
-    min-height:48px;
-    background:#ffffff;
-    border:1px solid var(--input-border);
-    border-radius:5.5px;
     display:flex;
     align-items:center;
-    justify-content:space-between;
     gap:12px;
-    padding:0 16px;
+    padding:8px;
+    background:#ffffff;
+    border:1px solid var(--input-border);
+    border-radius:6px;
     transition:border-color .15s ease;
   }
-  .url-box.has-error{ border-color:var(--dropzone-border-error); background:var(--error-bg); }
+  .url-box.has-error{ border-color:var(--error-border); background:var(--error-bg); }
   .url-box.has-value{ border-color:var(--dropzone-border-active); }
 
   .url-box input[type="text"]{
@@ -234,27 +266,30 @@
     border:none;
     outline:none;
     background:transparent;
-    font-size:13px;
+    font-size:14px;
+    font-weight:400;
     color:#000;
     font-family:inherit;
-    padding:0;
-    height:46px;
+    padding:6px 0 6px 8px;
+    height:29px;
   }
-  .url-box input[type="text"]::placeholder{ color:var(--gray-placeholder); }
+  .url-box input[type="text"]::placeholder{ color:var(--placeholder); }
 
+  /* Figma "Frame 9": padding 6/12, radius 4 */
   .url-box .upload-link{
-    font-size:13px;
-    color:var(--purple);
+    font-size:14px;
+    font-weight:400;
+    color:var(--btn-text);
     cursor:pointer;
     flex-shrink:0;
     background:none;
     border:none;
     font-family:inherit;
-    font-weight:600;
-    padding:0;
+    padding:6px 12px;
+    border-radius:4px;
   }
-  .url-box .upload-link:hover{ color:var(--purple-hover); }
-  .url-box .upload-link:disabled{ color:var(--gray-icon); cursor:not-allowed; }
+  .url-box .upload-link:hover{ background:rgba(128,135,146,0.1); color:var(--purple); }
+  .url-box .upload-link:disabled{ color:var(--placeholder); cursor:not-allowed; background:none; }
 
   /* ===== Banner (required / success) ===== */
   .banner{
@@ -264,79 +299,77 @@
     font-size:12px;
     padding:10px 12px;
     border-radius:6px;
-    margin-top:14px;
+    width:100%;
   }
   .banner.is-visible{ display:flex; }
   .banner.banner-error{ background:var(--error-bg); color:var(--error); }
   .banner.banner-success{ background:var(--success-bg); color:var(--success); }
   .banner svg{ flex-shrink:0; width:14px; height:14px; }
 
-  /* ===== Footer row ===== */
+  /* ===== Footer row — Figma "Frame 11" ===== */
   .footer{
-    margin-top:20px;
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:12px;
+    width:100%;
     flex-wrap:wrap;
   }
 
-  /* ===== Help center chip ===== */
+  /* Help chip — Figma "Frame 11" (nested), no internal padding, gap 4 */
   .help-chip{
-    height:21px;
-    padding:0 10px;
-    background:#ffffff;
-    border-radius:4px;
     display:inline-flex;
     align-items:center;
-    justify-content:center;
-    gap:5px;
-    cursor:pointer;
-    white-space:nowrap;
+    gap:4px;
+    background:#ffffff;
+    border-radius:4px;
     border:none;
+    cursor:pointer;
+    padding:2px;
+    white-space:nowrap;
   }
-  .help-chip svg{ width:15px; height:14px; color:#616972; flex-shrink:0; }
+  .help-chip svg{ width:16px; height:16px; color:var(--help-text); flex-shrink:0; }
   .help-chip span{
-    font-size:12px;
-    color:#616972;
+    font-size:14px;
+    font-weight:400;
+    color:var(--help-text);
   }
 
-  /* ===== Buttons ===== */
-  .footer-actions{
+  /* Buttons group — Figma "Frame 12", gap 8 */
+  .buttons-group{
     display:flex;
     align-items:center;
     gap:8px;
-    margin-left:auto;
   }
 
+  /* Figma "Frame 9" (Cancel): padding 8/16, radius 4 */
   .cancel-btn{
-    height:39px;
-    padding:0 20px;
+    padding:8px 16px;
     background:#ffffff;
     border:1px solid var(--cancel-border);
-    border-radius:3.5px;
+    border-radius:4px;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:13px;
-    font-weight:600;
-    color:var(--gray-text-2);
+    font-size:16px;
+    font-weight:500;
+    color:var(--btn-text);
     cursor:pointer;
     white-space:nowrap;
   }
   .cancel-btn:hover{ background:#F7F7F8; }
 
+  /* Figma "Frame 10" (Import): padding 8/16, radius 4 */
   .import-btn{
-    height:40px;
-    padding:0 20px;
+    padding:8px 16px;
     background:var(--purple);
     border:none;
     border-radius:4px;
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:13px;
-    font-weight:700;
+    font-size:16px;
+    font-weight:500;
     color:#ffffff;
     cursor:pointer;
     white-space:nowrap;
@@ -358,15 +391,14 @@
   /* ===== Small screens ===== */
   @media (max-width: 480px){
     .frame{ padding:16px; }
-    .card{ padding:18px 14px 14px; }
+    .card{ padding:14px; gap:32px; }
     .footer{
       flex-direction:column;
       align-items:stretch;
-      margin-top:20px;
+      gap:16px;
     }
     .help-chip{ align-self:flex-start; }
-    .footer-actions{
-      margin-left:0;
+    .buttons-group{
       width:100%;
     }
     .cancel-btn, .import-btn{ flex:1; }
@@ -378,73 +410,87 @@
 <div class="frame" id="preview-images-frame" data-testid="preview-images-frame" data-qa="preview-images-frame">
   <div class="card" id="preview-images-card" data-testid="preview-images-card" data-qa="preview-images-card" role="dialog" aria-modal="true" aria-labelledby="preview-images-title">
 
-    <div class="card-title" id="preview-images-title" data-testid="preview-images-title" data-qa="preview-images-title">Add Preview Images!</div>
+    <div class="content" id="preview-images-content" data-testid="preview-images-content" data-qa="preview-images-content">
 
-    <button class="close-btn" id="preview-images-close-btn" data-testid="preview-images-close-btn" data-qa="preview-images-close-btn" type="button" aria-label="Close">
-      <svg id="preview-images-close-icon" data-testid="preview-images-close-icon" data-qa="preview-images-close-icon" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1 1L7 7M7 1L1 7" stroke="#808792" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-    </button>
+      <div class="header" id="preview-images-header" data-testid="preview-images-header" data-qa="preview-images-header">
+        <div class="card-title" id="preview-images-title" data-testid="preview-images-title" data-qa="preview-images-title">Add Preview Images!</div>
 
-    <div class="dropzone" id="preview-images-dropzone" data-testid="preview-images-dropzone" data-qa="preview-images-dropzone" tabindex="0" role="button" aria-label="Drag and drop or choose a file to upload">
-      <input type="file" id="preview-images-file-input" data-testid="preview-images-file-input" data-qa="preview-images-file-input" class="visually-hidden" accept=".fig,.zip,.pdf,.png,.jpeg,.jpg" />
-
-      <div id="preview-images-dropzone-default" data-testid="preview-images-dropzone-default" data-qa="preview-images-dropzone-default">
-        <svg class="upload-icon" id="preview-images-dropzone-icon" data-testid="preview-images-dropzone-icon" data-qa="preview-images-dropzone-icon" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7.5 15V9L5.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M7.5 9L9.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M20.5 8V13C20.5 18 18.5 20 13.5 20H7.5C2.5 20 0.5 18 0.5 13V7C0.5 2 2.5 0 7.5 0H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M20.5 8H16.5C13.5 8 12.5 7 12.5 4V0L20.5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="main-text" id="preview-images-dropzone-main-text" data-testid="preview-images-dropzone-main-text" data-qa="preview-images-dropzone-main-text">Drag &amp; Drop or <a href="#" id="preview-images-choose-file-link" data-testid="preview-images-choose-file-link" data-qa="preview-images-choose-file-link">Choose file</a> to upload</div>
-        <div class="sub-text" id="preview-images-dropzone-sub-text" data-testid="preview-images-dropzone-sub-text" data-qa="preview-images-dropzone-sub-text">fig, zip, pdf, png, jpeg</div>
+        <button class="close-btn" id="preview-images-close-btn" data-testid="preview-images-close-btn" data-qa="preview-images-close-btn" type="button" aria-label="Close">
+          <svg id="preview-images-close-icon" data-testid="preview-images-close-icon" data-qa="preview-images-close-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="18" height="18" rx="6" stroke="#808792" stroke-width="1.5"/>
+            <path d="M9.5 9.5L14.5 14.5M14.5 9.5L9.5 14.5" stroke="#808792" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
       </div>
 
-      <div class="file-chip" id="preview-images-file-chip" data-testid="preview-images-file-chip" data-qa="preview-images-file-chip" style="display:none;">
-        <span class="file-name" id="preview-images-file-name" data-testid="preview-images-file-name" data-qa="preview-images-file-name"></span>
-        <button type="button" id="preview-images-file-remove-btn" data-testid="preview-images-file-remove-btn" data-qa="preview-images-file-remove-btn" aria-label="Remove file">&times;</button>
+      <div class="dropzone" id="preview-images-dropzone" data-testid="preview-images-dropzone" data-qa="preview-images-dropzone" tabindex="0" role="button" aria-label="Drag and drop or choose a file to upload">
+        <input type="file" id="preview-images-file-input" data-testid="preview-images-file-input" data-qa="preview-images-file-input" class="visually-hidden" accept=".fig,.zip,.pdf,.png,.jpeg,.jpg" />
+
+        <div id="preview-images-dropzone-default" data-testid="preview-images-dropzone-default" data-qa="preview-images-dropzone-default" style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
+          <div class="icon-row" id="preview-images-dropzone-icon-row" data-testid="preview-images-dropzone-icon-row" data-qa="preview-images-dropzone-icon-row">
+            <svg class="upload-icon" id="preview-images-dropzone-icon" data-testid="preview-images-dropzone-icon" data-qa="preview-images-dropzone-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 9V15.5C20 19.5 18.5 21 14.5 21H9.5C5.5 21 4 19.5 4 15.5V8.5C4 4.5 5.5 3 9.5 3H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 9H16.5C14 9 13 8 13 5.5V2L20 9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 13.5L11.5 11L14 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11.5 17.5V11.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="text-stack" id="preview-images-dropzone-text-stack" data-testid="preview-images-dropzone-text-stack" data-qa="preview-images-dropzone-text-stack">
+            <div class="main-text" id="preview-images-dropzone-main-text" data-testid="preview-images-dropzone-main-text" data-qa="preview-images-dropzone-main-text">Drag &amp; Drop or <a href="#" id="preview-images-choose-file-link" data-testid="preview-images-choose-file-link" data-qa="preview-images-choose-file-link">Choose file</a> to upload</div>
+            <div class="sub-text" id="preview-images-dropzone-sub-text" data-testid="preview-images-dropzone-sub-text" data-qa="preview-images-dropzone-sub-text">fig, zip, pdf, png, jpeg</div>
+          </div>
+        </div>
+
+        <div class="file-chip" id="preview-images-file-chip" data-testid="preview-images-file-chip" data-qa="preview-images-file-chip" style="display:none;">
+          <span class="file-name" id="preview-images-file-name" data-testid="preview-images-file-name" data-qa="preview-images-file-name"></span>
+          <button type="button" id="preview-images-file-remove-btn" data-testid="preview-images-file-remove-btn" data-qa="preview-images-file-remove-btn" aria-label="Remove file">&times;</button>
+        </div>
       </div>
-    </div>
 
-    <div class="field-error" id="preview-images-dropzone-error" data-testid="preview-images-dropzone-error" data-qa="preview-images-dropzone-error" role="alert">
-      <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M6 3.5V6.5" stroke="currentColor" stroke-linecap="round"/><circle cx="6" cy="8.5" r="0.6" fill="currentColor"/></svg>
-      <span id="preview-images-dropzone-error-text" data-testid="preview-images-dropzone-error-text" data-qa="preview-images-dropzone-error-text"></span>
-    </div>
+      <div class="field-error" id="preview-images-dropzone-error" data-testid="preview-images-dropzone-error" data-qa="preview-images-dropzone-error" role="alert">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M6 3.5V6.5" stroke="currentColor" stroke-linecap="round"/><circle cx="6" cy="8.5" r="0.6" fill="currentColor"/></svg>
+        <span id="preview-images-dropzone-error-text" data-testid="preview-images-dropzone-error-text" data-qa="preview-images-dropzone-error-text"></span>
+      </div>
 
-    <div class="divider" id="preview-images-divider" data-testid="preview-images-divider" data-qa="preview-images-divider">
-      <span class="line" id="preview-images-divider-line-left" data-testid="preview-images-divider-line-left" data-qa="preview-images-divider-line-left"></span>
-      <span class="or-text" id="preview-images-divider-or-text" data-testid="preview-images-divider-or-text" data-qa="preview-images-divider-or-text">OR</span>
-      <span class="line" id="preview-images-divider-line-right" data-testid="preview-images-divider-line-right" data-qa="preview-images-divider-line-right"></span>
-    </div>
+      <div class="divider" id="preview-images-divider" data-testid="preview-images-divider" data-qa="preview-images-divider">
+        <span class="line" id="preview-images-divider-line-left" data-testid="preview-images-divider-line-left" data-qa="preview-images-divider-line-left"></span>
+        <span class="or-text" id="preview-images-divider-or-text" data-testid="preview-images-divider-or-text" data-qa="preview-images-divider-or-text">OR</span>
+        <span class="line" id="preview-images-divider-line-right" data-testid="preview-images-divider-line-right" data-qa="preview-images-divider-line-right"></span>
+      </div>
 
-    <label class="url-label" id="preview-images-url-label" for="preview-images-url-input" data-testid="preview-images-url-label" data-qa="preview-images-url-label">Import from URL</label>
+      <div class="url-section" id="preview-images-url-section" data-testid="preview-images-url-section" data-qa="preview-images-url-section">
+        <label class="url-label" id="preview-images-url-label" for="preview-images-url-input" data-testid="preview-images-url-label" data-qa="preview-images-url-label">Import from URLS</label>
 
-    <div class="url-box" id="preview-images-url-box" data-testid="preview-images-url-box" data-qa="preview-images-url-box">
-      <input type="text" id="preview-images-url-input" data-testid="preview-images-url-input" data-qa="preview-images-url-input" class="placeholder" placeholder="Add file URL" inputmode="url" autocomplete="off" />
-      <button type="button" class="upload-link" id="preview-images-url-upload-btn" data-testid="preview-images-url-upload-btn" data-qa="preview-images-url-upload-btn">Upload</button>
-    </div>
+        <div class="url-box" id="preview-images-url-box" data-testid="preview-images-url-box" data-qa="preview-images-url-box">
+          <input type="text" id="preview-images-url-input" data-testid="preview-images-url-input" data-qa="preview-images-url-input" class="placeholder" placeholder="Add file URL" inputmode="url" autocomplete="off" />
+          <button type="button" class="upload-link" id="preview-images-url-upload-btn" data-testid="preview-images-url-upload-btn" data-qa="preview-images-url-upload-btn">Upload</button>
+        </div>
 
-    <div class="field-error" id="preview-images-url-error" data-testid="preview-images-url-error" data-qa="preview-images-url-error" role="alert">
-      <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M6 3.5V6.5" stroke="currentColor" stroke-linecap="round"/><circle cx="6" cy="8.5" r="0.6" fill="currentColor"/></svg>
-      <span id="preview-images-url-error-text" data-testid="preview-images-url-error-text" data-qa="preview-images-url-error-text"></span>
-    </div>
+        <div class="field-error" id="preview-images-url-error" data-testid="preview-images-url-error" data-qa="preview-images-url-error" role="alert">
+          <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="6" r="5.5" stroke="currentColor"/><path d="M6 3.5V6.5" stroke="currentColor" stroke-linecap="round"/><circle cx="6" cy="8.5" r="0.6" fill="currentColor"/></svg>
+          <span id="preview-images-url-error-text" data-testid="preview-images-url-error-text" data-qa="preview-images-url-error-text"></span>
+        </div>
+      </div>
 
-    <div class="banner" id="preview-images-banner" data-testid="preview-images-banner" data-qa="preview-images-banner" role="status">
-      <svg id="preview-images-banner-icon" data-testid="preview-images-banner-icon" data-qa="preview-images-banner-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6.5" stroke="currentColor"/></svg>
-      <span id="preview-images-banner-text" data-testid="preview-images-banner-text" data-qa="preview-images-banner-text"></span>
+      <div class="banner" id="preview-images-banner" data-testid="preview-images-banner" data-qa="preview-images-banner" role="status">
+        <svg id="preview-images-banner-icon" data-testid="preview-images-banner-icon" data-qa="preview-images-banner-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6.5" stroke="currentColor"/></svg>
+        <span id="preview-images-banner-text" data-testid="preview-images-banner-text" data-qa="preview-images-banner-text"></span>
+      </div>
+
     </div>
 
     <div class="footer" id="preview-images-footer" data-testid="preview-images-footer" data-qa="preview-images-footer">
       <button type="button" class="help-chip" id="preview-images-help-center-btn" data-testid="preview-images-help-center-btn" data-qa="preview-images-help-center-btn">
-        <svg id="preview-images-help-center-icon" data-testid="preview-images-help-center-icon" data-qa="preview-images-help-center-icon" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="7.5" cy="7" r="6.5" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M6 5.5C6 4.7 6.7 4 7.5 4C8.3 4 9 4.7 9 5.5C9 6.2 8.4 6.5 8.1 6.7C7.8 6.9 7.5 7 7.5 7.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-          <circle cx="7.5" cy="9.3" r="0.4" fill="currentColor"/>
+        <svg id="preview-images-help-center-icon" data-testid="preview-images-help-center-icon" data-qa="preview-images-help-center-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.5 13.8C5.3 13.8 5.1 13.75 4.92 13.65C4.52 13.44 4.28 13.02 4.28 12.57V11.57C2.15 11.35 0.75 9.79 0.75 7.57V3.57C0.75 1.15 2.4 -0.5 4.82 -0.5H11.18C13.6 -0.5 15.25 1.15 15.25 3.57V7.57C15.25 9.99 13.6 11.64 11.18 11.64H8.53L5.58 13.6C5.4 13.73 5.45 13.8 5.5 13.8Z" stroke="none" fill="none"/>
+          <circle cx="8" cy="7.5" r="7" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M6.3 6C6.3 5.06 7.06 4.3 8 4.3C8.94 4.3 9.7 5.06 9.7 6C9.7 6.86 9 7.2 8.65 7.42C8.3 7.64 8 7.76 8 8.44" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="8" cy="10.1" r="0.4" fill="currentColor"/>
         </svg>
         <span id="preview-images-help-center-text" data-testid="preview-images-help-center-text" data-qa="preview-images-help-center-text">Help Center</span>
       </button>
 
-      <div class="footer-actions" id="preview-images-footer-actions" data-testid="preview-images-footer-actions" data-qa="preview-images-footer-actions">
+      <div class="buttons-group" id="preview-images-footer-actions" data-testid="preview-images-footer-actions" data-qa="preview-images-footer-actions">
         <button type="button" class="cancel-btn" id="preview-images-cancel-btn" data-testid="preview-images-cancel-btn" data-qa="preview-images-cancel-btn">Cancel</button>
         <button type="button" class="import-btn" id="preview-images-import-btn" data-testid="preview-images-import-btn" data-qa="preview-images-import-btn">Import</button>
       </div>
@@ -548,7 +594,6 @@
     }
     hideDropzoneError();
     hideBanner();
-    // File and URL are mutually exclusive
     clearUrlSelection();
     state.selectedFile = file;
     fileNameEl.textContent = file.name;
@@ -583,7 +628,6 @@
     }
     hideUrlError();
     hideBanner();
-    // File and URL are mutually exclusive
     clearFileSelection();
     hideDropzoneError();
     state.confirmedUrl = value;
