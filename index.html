@@ -11,7 +11,7 @@
   :root{
     --purple:#4000FF;
     --purple-hover:#3200CC;
-    --card-bg:#E8E4E4;
+    --card-bg:rgb(232, 228, 228);
     --dropzone-bg:#FAFDFF;
     --dropzone-border:#E4EDF4;
     --dropzone-border-active:#4000FF;
@@ -23,7 +23,7 @@
     --placeholder:#808792;
     --btn-text:#6B7987;
     --help-text:#616972;
-    --cancel-border:#EAECEF;
+    --cancel-border:#eaecef;
     --error:#E11D48;
     --error-bg:#FDECEE;
     --success:#0F9D58;
@@ -354,7 +354,7 @@
     background:#ffffff;
     border-width:1px;
     border-style:solid;
-    border-color:#EAECEF;
+    border-color:var(--cancel-border);
     border-radius:4px;
     display:flex;
     align-items:center;
@@ -650,14 +650,14 @@
         <span id="preview-images-dropzone-error-text" data-testid="preview-images-dropzone-error-text" data-qa="preview-images-dropzone-error-text"></span>
       </div>
 
-      <div class="divider" id="preview-images-divider" data-testid="preview-images-divider" data-qa="preview-images-divider">
+      <div class="divider" id="preview-images-divider" data-testid="preview-images-divider" data-qa="preview-images-divider" data-qa-role="divider">
         <span class="line" id="preview-images-divider-line-left" data-testid="preview-images-divider-line-left" data-qa="preview-images-divider-line-left"></span>
         <span class="or-text" id="preview-images-divider-or-text" data-testid="preview-images-divider-or-text" data-qa="preview-images-divider-or-text">OR</span>
         <span class="line" id="preview-images-divider-line-right" data-testid="preview-images-divider-line-right" data-qa="preview-images-divider-line-right"></span>
       </div>
 
       <div class="url-section" id="preview-images-url-section" data-testid="preview-images-url-section" data-qa="preview-images-url-section">
-        <label class="url-label" id="preview-images-url-label" for="preview-images-url-input" data-testid="preview-images-url-label" data-qa="preview-images-url-label">Import from URL</label>
+        <label class="url-label" id="preview-images-url-label" for="preview-images-url-input" data-testid="preview-images-url-label" data-qa="preview-images-url-label" data-qa-role="url-label">Import from URL</label>
 
         <div class="url-box" id="preview-images-url-box" data-testid="preview-images-url-box" data-qa="preview-images-url-box">
           <input type="text" id="preview-images-url-input" data-testid="preview-images-url-input" data-qa="preview-images-url-input" class="placeholder" placeholder="Add file URL" inputmode="url" autocomplete="off" />
