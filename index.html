@@ -422,7 +422,186 @@
     }
     .cancel-btn, .import-btn{ flex:1; }
   }
+
+
+/* =========================================================
+   Exact Figma desktop layout: 1280 × 832
+   ========================================================= */
+@media (min-width: 1280px) and (min-height: 832px) {
+  html,
+  body {
+    width: 1280px;
+    height: 832px;
+    min-height: 832px;
+    overflow: hidden;
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    width: 1280px;
+    height: 832px;
+    min-height: 832px;
+    padding: 0;
+  }
+
+  .card {
+    position: absolute;
+    left: 437px;
+    top: 216px;
+    width: 405px;
+    max-width: none;
+    height: 379px;
+    padding: 16px;
+    gap: 48px;
+  }
+
+  .content {
+    width: 373px;
+    height: 264px;
+    flex: 0 0 264px;
+    gap: 16px;
+  }
+
+  .header {
+    width: 373px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+
+  .card-title {
+    width: 349px;
+    height: 19px;
+    line-height: 19px;
+  }
+
+  .dropzone {
+    width: 373px;
+    height: 104px;
+    flex: 0 0 104px;
+    padding: 16px 24px;
+    gap: 12px;
+    border-style: solid;
+  }
+
+  .dropzone .icon-row {
+    width: 325px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+
+  .dropzone .text-stack {
+    width: 325px;
+    height: 36px;
+    flex: 0 0 36px;
+    gap: 4px;
+  }
+
+  .dropzone .main-text {
+    width: 325px;
+    height: 17px;
+    line-height: 17px;
+  }
+
+  .dropzone .sub-text {
+    width: 325px;
+    height: 15px;
+    line-height: 15px;
+  }
+
+  .divider {
+    width: 373px;
+    height: 18px;
+    flex: 0 0 18px;
+    gap: 5px;
+  }
+
+  .divider .line {
+    width: 173px;
+    flex: 0 0 173px;
+  }
+
+  .divider .or-text {
+    width: 17px;
+    height: 18px;
+    line-height: 18px;
+    font-family: "IBM Plex Sans Arabic", Arial, sans-serif;
+    text-align: center;
+  }
+
+  .url-section {
+    width: 373px;
+    height: 70px;
+    flex: 0 0 70px;
+    gap: 8px;
+  }
+
+  .url-label {
+    width: 373px;
+    height: 17px;
+    line-height: 17px;
+  }
+
+  .url-box {
+    width: 373px;
+    height: 45px;
+    flex: 0 0 45px;
+    padding: 8px;
+    gap: 12px;
+  }
+
+  .url-box input[type="text"] {
+    width: 273px;
+    height: 29px;
+    flex: 0 0 273px;
+    padding: 6px 0 6px 0;
+    line-height: 17px;
+  }
+
+  .url-box .upload-link {
+    width: 72px;
+    height: 29px;
+    flex: 0 0 72px;
+    padding: 6px 12px;
+    line-height: 17px;
+  }
+
+  .footer {
+    width: 373px;
+    height: 35px;
+    flex: 0 0 35px;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .help-chip {
+    width: 100px;
+    height: 17px;
+    padding: 0;
+    gap: 4px;
+  }
+
+  .help-chip span {
+    width: 80px;
+    height: 17px;
+    line-height: 17px;
+  }
+
+  .buttons-group {
+    width: 176px;
+    height: 35px;
+    flex: 0 0 176px;
+    gap: 8px;
+  }
+
+  .cancel-btn,
+  .import-btn {
+    line-height: 19px;
+  }
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400&display=swap" rel="stylesheet">
 </head>
 <body>
 
